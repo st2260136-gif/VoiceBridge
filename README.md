@@ -1,58 +1,65 @@
 # VoiceBridge
 
-**在本地 Mac 上说话，把豆包识别出的文字输入 ToDesk 远端窗口。**
+**Dictate on your Mac. Type in a remote ToDesk session.**
 
-VoiceBridge is a macOS menu bar app that sends local Doubao dictation to a selected ToDesk session. It uses clipboard sync and a single paste. No microphone forwarding or remote helper is required.
+VoiceBridge is a macOS menu bar app for people who use Doubao Input Method over ToDesk. Speak into your Mac's microphone and the words appear in the remote text field, even when the remote computer can't access your microphone.
 
-[下载安装包](https://github.com/st2260136-gif/VoiceBridge/releases/download/v1.3.1/VoiceBridge-1.3.1.zip) · [安装和排查](INSTALL.md) · [交给 AI 助理安装](AI-Prompt.txt) · [MIT](LICENSE)
+[Download for macOS](https://github.com/st2260136-gif/VoiceBridge/releases/download/v1.3.1/VoiceBridge-1.3.1-EN.zip) · [Installation guide](INSTALL.md) · [AI setup prompt](AI-Prompt.txt) · [Release notes](https://github.com/st2260136-gif/VoiceBridge/releases/tag/v1.3.1)
 
-## 使用
+## Quick start
 
-在发起远控的 Mac 上运行 VoiceBridge。连接后，从菜单栏波形图标打开「设置远控窗口…」，选择目标电脑的完整窗口标题。点进远端空白文稿，等菜单状态变成「远控窗口已就绪」。
+1. On the Mac at your desk, enable Doubao Input Method and ToDesk clipboard sharing. The remote computer needs no additional software.
+2. [Install VoiceBridge](INSTALL.md) and grant Accessibility and Input Monitoring access.
+3. Open the waveform menu. Choose the first command below the target name, select the full title of your ToDesk session, and save.
+4. Click a text field in the remote window and dictate using either shortcut.
 
-| 你想做什么 | 操作 |
+| Action | Shortcut |
 | --- | --- |
-| 按住说话 | 按住左 Option，看到浮窗再说，松开结束 |
-| 免按住说话 | 轻按右 Option 开始，再按一次结束 |
-| 取消 | 自动粘贴前按 Esc，或切离原窗口 |
-| 临时停用 | 菜单栏 → 暂停 |
+| Push to talk | Hold **Left Option**. Start speaking when the floating panel appears. Release to finish. |
+| Hands-free dictation | Tap **Right Option** to start. Tap it again to finish. |
+| Cancel a pending paste | Press **Esc** or switch away from the session before the countdown ends. |
 
-豆包在本地完成输入。文字稳定后，VoiceBridge 切回原窗口，等剪贴板同步，再发送一次 ⌘V。工具不会按回车。看到文字出现在远端后再说下一句。
+Wait until you see the words on the remote computer before starting the next phrase. VoiceBridge sends a single paste shortcut and never presses Return.
 
-## 安装前确认
+## Requirements
 
-- 主控端为 macOS 14 或以上的 Mac。安装包包含 Apple 芯片和 Intel 两个架构。Windows 和鸿蒙主控端暂不支持。
-- 安装并启用豆包输入法，设置好上表中的快捷键。ToDesk 位于 `/Applications/ToDesk.app`，共享剪贴板可用。
-- 预编译包使用临时签名，未经过 Apple 公证。请先确认来源，也可以自行编译。安装脚本只在解压后的**发布包**中使用，源码压缩包不含 App。
-- 在系统设置中为 VoiceBridge 授予辅助功能和输入监控权限。首次运行会尝试注册登录启动，可在菜单里关闭。远端无需安装 VoiceBridge。
+- A Mac running macOS 14 or later. The download includes Apple silicon and Intel builds.
+- ToDesk installed at `/Applications/ToDesk.app`, with clipboard sharing enabled.
+- Doubao Input Method configured for the two Option shortcuts above.
 
-## 隐私与限制
+The English download includes an English installer, documentation, and setup prompt. The app menus and floating panel are in Chinese. The app uses an ad hoc signature and has not been notarized by Apple. You can also [build it from source](#build-from-source).
 
-VoiceBridge 不直接使用麦克风，不自行联网，不保存听写文本。语音由豆包处理，文字通过系统剪贴板和 ToDesk 传输。自动粘贴会替换剪贴板内容。同步阶段取消后，文字可能仍留在剪贴板或剪贴板历史中。
+## How it works
 
-工具校验前台 ToDesk 窗口，无法判断远端光标所在的控件或确认远端是否粘贴成功。请避开密码框、终端、自动提交页面和多个同名会话。网络慢时可在菜单里将同步等待从 1.2 秒调至 2 或 3 秒。请勿连续补发粘贴。
+VoiceBridge checks the active ToDesk window against the title you selected. A temporary local text field receives Doubao's transcription. Once the text settles, VoiceBridge returns focus to the original session, updates the clipboard, waits for ToDesk to sync, and sends Command-V once.
 
-1.3 曾在普通窗口模式完成左右 Option 语音实测。1.3.1 新增目标窗口设置，仍需在你的设备上验证。全屏模式及不同版本的 ToDesk 可能表现不同。
+**The clipboard is shared.** Dictation replaces its contents and may remain in clipboard history even if you cancel during sync. VoiceBridge does not record audio, save transcripts, or make network requests. Doubao handles speech recognition and ToDesk handles clipboard transport under their respective settings.
 
-## 从源码构建
+VoiceBridge cannot inspect the remote cursor or confirm delivery. Test in a blank document first. Avoid passwords, terminals, auto-submit forms, and sessions with identical titles. If the previous phrase appears, see [Troubleshooting](INSTALL.md#troubleshooting).
 
-在 Mac 上安装 Xcode 命令行工具，从仓库根目录运行下面的命令。各脚本独立运行，生成物保存在临时目录，不会覆盖已安装应用。
+## Build from source
+
+Install the Xcode Command Line Tools, then run any one of these commands from the repository root. Each script writes to a temporary directory and leaves installed copies alone.
 
 ```sh
-# 核心逻辑测试
+# Run the core logic tests
 /bin/zsh test.sh
 
-# 运行测试并编译通用应用，末行输出应用路径
+# Test and build a universal app. The last line shows its location.
 /bin/zsh Source/build.sh
 
-# 需要生成安装 ZIP 时，运行这一条即可
+# Test, build, and package a distributable ZIP
 /bin/zsh package.sh
 ```
 
-如自行构建，请把生成的 VoiceBridge.app 放到个人应用程序目录后再打开，避免同时运行多份。更新签名后可能需要重新授权。
+Move the app to your personal Applications folder before launching it. macOS may ask for permissions again after a rebuild.
 
-## 反馈
+## Feedback
 
-欢迎提交 Issue 或 Pull Request。请注明 macOS、芯片、ToDesk 和豆包输入法版本，以及窗口模式、按键方式和复现步骤。请勿附上会话 ID、远端设备名、私人语音或实际工作内容。
+[Open an issue](https://github.com/st2260136-gif/VoiceBridge/issues) with your macOS version, chip, ToDesk and Doubao versions, window mode, shortcut, and steps to reproduce. Leave out device names, session IDs, transcripts, and private screenshots. Pull requests are welcome.
 
-独立社区项目，与 ToDesk、豆包及其运营方无隶属关系。项目仅分发 VoiceBridge。© 2026 Betty Wu · [MIT License](LICENSE)
+Both shortcuts were tested with live speech in windowed mode on version 1.3. Version 1.3.1 adds a configurable target window. Please verify it on your setup, especially in full screen.
+
+## License
+
+[MIT](LICENSE) © 2026 Betty Wu. VoiceBridge is an independent project with no affiliation with ToDesk or Doubao. Neither product is included in the download.

@@ -1,25 +1,48 @@
-请在这台发起 ToDesk 远控、带麦克风的本地 Mac 上，实际安装和配置我提供的 VoiceBridge 1.3.1，并与我一起完成真实语音验收。请直接操作，不要只给教程。
+Install and configure the supplied VoiceBridge 1.3.1 package on my local Mac, then help me test both dictation shortcuts with real speech. Perform the setup directly where authorized.
 
-一、先检查
-• 如果这里是被控 Mac mini、Windows 或 HarmonyOS，请停止安装，告诉我需要在主控 Mac 上运行。需 macOS 14 以上，支持 Apple 芯片和 Intel。
-• 保持当前 ToDesk 连接。不要改远端配置、退出账号、下载替代版或关闭系统安全保护。不要读取剪贴板内容、聊天、密码或私人文档。
-• 用 mktemp -d 创建本机临时目录，再用 ditto -x -k 将我提供的 ZIP 解压到该目录，避开 iCloud 同步文件夹。进入解压出的 VoiceBridge-1.3.1 目录，先阅读 README.md 和 install.command，执行 /usr/bin/shasum -a 256 -c SHA256SUMS 及 /bin/zsh ./install.command --check。校验不通过即停止。
-• 检查 /Applications/ToDesk.app 的标识应为 com.youqu.todesk.mac。本地已启用豆包输入法，左 Option 按住说话、右 Option 短按开关。请我确认 ToDesk 共享剪贴板可用。缺少前置条件先说明，不擅自改已有快捷键、授权或设置。
+1. Check the environment
 
-二、安装并配置
-• 检查 ~/Applications、/Applications 和运行中的 VoiceBridge。若已安装同版，核对签名与可执行文件哈希后复用，避免启动两份。如有旧版、不同构建或冲突，保留原件并先说明，未经我确认不要替换。
-• 首次安装请在包根目录执行 /bin/zsh ./install.command install 。成功后仅从固定路径运行 /usr/bin/open "$HOME/Applications/VoiceBridge.app" 。不要用 sudo，不要从 ZIP 或解压目录启动应用。首次启动会尝试注册登录启动，检查菜单状态并告诉我。
-• 如系统拦截，说明这是本地临时签名、未经 Apple 公证的程序，让我核实来源并亲自决定是否打开。不得关闭 Gatekeeper、移除隔离标记或绕过系统限制。
-• 请依次为我打开「隐私与安全性 → 辅助功能」和「输入监控」，让我本人授权已安装的 VoiceBridge。可用以下命令逐页打开，等我完成一页再继续。
-  open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'
-  open 'x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent'
-  如需手动添加，点 ＋ 后按 ⇧⌘G 输入 ~/Applications/VoiceBridge.app 。系统要求重启时只重启 VoiceBridge。它不需要麦克风权限，录音识别由豆包负责。
-• 让我指出目标远控会话。用菜单栏波形图标 → 设置远控窗口…，从下拉列表选该远端窗口的完整标题，或者手动输入并保存。不要猜设备名、选 ToDesk 主界面或放宽到任意窗口。多个同名窗口时先暂停并让我区分。确认工具未暂停。
-• 先用窗口模式。目标窗口在最前时等一秒，检查状态「远控窗口已就绪」。可在切回 ToDesk 前安排延迟读取 ~/Library/Caches/local.voicebridge.todesk.state，仅核对状态、AX、tap、HID，不读取输入内容。预期三项为 true。离开 ToDesk 时 tap/HID 关闭是正常现象。
+Confirm that this is the Mac with the microphone that initiates the ToDesk session. Stop if it is the remote computer or is running Windows, HarmonyOS, or macOS earlier than 14. Both Apple silicon and Intel are supported.
 
-三、与我验收
-• 请我在远端空白的纯文本文稿点一下。不要用消息框、终端或密码框。测试全程不手动粘贴、不按回车，不代替我输入测试句。
-• 先请我按住左 Option 说「你好」并松开，等文字出现。再请我短按右 Option，说「早上好」，再短按结束。每次都等文字到达再继续。请我确认两句顺序正确、各一次、没有回车。
-• 再分别测试同步倒计时按 Esc，以及倒计时中切离 ToDesk，确认均不自动粘贴。回到本地普通文本框，确认豆包日常使用正常。
-• 若失败，先看菜单的上次操作，依次排查标题、授权、豆包、ToDesk 剪贴板。出现旧句时，把「剪贴板同步等待」从 1.2 秒调到 2 或 3 秒，再用新短句单次复测。不要反复补发 ⌘V。状态「已发出一次粘贴」不能替代远端实际确认。
-• 最后用中文报告安装路径、版本、授权、登录启动、左右 Option、Esc 和切窗测试结果。未完成或没有我确认的项目写「待验证」，不要宣称全部成功。
+Keep the current ToDesk connection open. Do not change the remote computer, sign out of any account, download a substitute build, or weaken system protections. Do not read the clipboard, chats, passwords, or private documents.
+
+Create a local temporary directory with mktemp -d. Use ditto -x -k to extract my ZIP there, outside iCloud Drive. Enter the folder containing install.command, read README.md and install.command, then run these checks. Stop if either fails.
+
+/usr/bin/shasum -a 256 -c SHA256SUMS
+/bin/zsh ./install.command --check
+
+Confirm that /Applications/ToDesk.app has bundle ID com.youqu.todesk.mac. Check that Doubao Input Method is enabled locally with Left Option for push-to-talk and Right Option for toggle mode. Ask me to confirm ToDesk clipboard sharing. Explain any missing prerequisites before making changes. Preserve my existing shortcuts.
+
+2. Install and configure
+
+Check ~/Applications, /Applications, and running processes for an existing VoiceBridge. Reuse an identical build after verifying the signature and executable hash. If another build is present, preserve it and ask before replacing anything. Never run two copies.
+
+For a fresh installation, run the following commands in order. Stop on failure.
+
+/bin/zsh ./install.command install
+/usr/bin/open "$HOME/Applications/VoiceBridge.app"
+
+Do not use sudo or launch from the extracted package. Check whether launch at login was registered. If macOS blocks the app, explain that it is ad hoc signed and has not been notarized by Apple. Let me decide whether I trust it. Do not disable Gatekeeper, remove quarantine attributes, or bypass device policy.
+
+Open the following settings pages one at a time and let me authorize the installed VoiceBridge personally. Wait for me to finish each page.
+
+open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'
+open 'x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent'
+
+If needed, use the plus button and Shift-Command-G to select ~/Applications/VoiceBridge.app. Restart only VoiceBridge if required. Doubao handles microphone access.
+
+Ask me to identify the intended remote session. The app interface is in Chinese. In the waveform menu, use the command immediately below the target row. Select or enter the full remote desktop window title and save. Never guess the device name, choose the dashboard, or allow all windows. If multiple sessions have the same title, pause and let me distinguish them. Confirm VoiceBridge is active.
+
+Start in windowed mode. With the target session in front, wait one second. If needed, arrange a delayed check of ~/Library/Caches/local.voicebridge.todesk.state without switching focus. Check status flags only. Expect AX=true, tap=true, and HID=true when ready. The listeners normally turn off away from ToDesk.
+
+3. Verify with me
+
+Have me click a blank plain-text document on the remote computer. Avoid chat boxes, terminals, passwords, and any field that submits automatically. Do not type the test phrases for me, paste manually, or press Return.
+
+Ask me to hold Left Option, say a short phrase, then release. Wait for it to appear. Ask me to tap Right Option, say a different phrase, then tap again. Have me verify that both phrases appeared in order, exactly once, without a new line.
+
+Test Esc during the sync countdown and switching away during a separate countdown. Neither should paste. Verify that Doubao still works in a normal local text field.
+
+If a test fails, check the last action, target title, permissions, local dictation, then clipboard sharing. For stale text, increase the delay from 1.2 to 2 or 3 seconds and try one fresh phrase. Do not send repeated paste shortcuts. A local paste event does not confirm remote delivery.
+
+Report the installation path, version, permissions, login status, both shortcuts, and both cancellation tests in my preferred language. Mark anything I have not confirmed as unverified.

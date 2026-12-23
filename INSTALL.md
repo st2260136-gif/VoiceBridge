@@ -1,28 +1,60 @@
-# VoiceBridge 1.3.1  |  Mac 远控语音输入
+# Install VoiceBridge 1.3.1 for macOS
 
-把 ZIP 和 AI-Prompt.txt 交给**主控 Mac 上有本机操作能力的助理 AI**。也可以自己按下列步骤安装。
+Install VoiceBridge on the Mac with the microphone you speak into. Leave the remote computer unchanged. The app runs on macOS 14 or later on Apple silicon and Intel Macs. It cannot run on a Windows or HarmonyOS controller.
 
-在本地 Mac 上用豆包听写，再通过 ToDesk 共享剪贴板向远端粘贴一次。被控 Mac mini 无需安装本工具。华为 Windows 或鸿蒙电脑不能运行这个 macOS 应用。
+## Before you start
 
-## 安装
+- Install ToDesk at `/Applications/ToDesk.app` and enable clipboard sharing.
+- Enable Doubao Input Method on the local Mac. Test the two shortcuts in a local document first. Hold Left Option for push-to-talk, or tap Right Option to start and stop.
+- Download [VoiceBridge-1.3.1-EN.zip](https://github.com/st2260136-gif/VoiceBridge/releases/download/v1.3.1/VoiceBridge-1.3.1-EN.zip). The automatic GitHub source archives do not contain the compiled app.
 
-1. 需要 macOS 14 或以上、Apple 芯片或 Intel、本地豆包输入法，以及安装在 /Applications 的 ToDesk.app。请核对豆包的左右 Option 设置和 ToDesk 共享剪贴板。
-2. 在本地非云盘目录解压整个 ZIP。若签名检查提示 Finder information，请从原 ZIP 重新解压到本地临时目录再校验。可在终端进入解压目录，运行 `/bin/zsh ./install.command --check` 校验，再运行 `/bin/zsh ./install.command install`。脚本安装到 `~/Applications/VoiceBridge.app`，不会覆盖已有应用或自动启动。无需管理员权限、编译器或额外运行库。
-3. 在访达按 ⇧⌘G 输入 `~/Applications/VoiceBridge.app` 打开。应用使用本地临时签名，未经 Apple 公证。只有在确认来源可信后才决定是否允许打开。若系统或单位策略不允许，请停止，不要绕过安全限制。包内 SHA-256 用于核对文件完整性，不能证明发布者身份。
-4. 在「系统设置 → 隐私与安全性」里分别授权 VoiceBridge 使用「辅助功能」和「输入监控」。如需要，退出并重开 VoiceBridge。首次启动会尝试注册登录项，可在波形菜单里检查或关闭。
-5. 保持远控连接，点菜单栏波形图标 → **设置远控窗口…**，选择或填写目标会话的完整窗口标题并保存。只绑定一个窗口标题。未设置则不监听。标题相同的会话无法靠名称区分，请勿同时使用。连接名称变更后请重新设置。
-6. 在远端空白文稿中点一下，稍等一秒。按住左 Option 开始，松开结束。或短按右 Option 开始，再短按结束。等上一句自动出现后再说下一句。工具不发回车。按 Esc、切换窗口或点击别处可中止尚未发出的粘贴。
+## Install and authorize
 
-## 排查与隐私
+1. Extract the full ZIP in a local folder outside iCloud Drive. Open Terminal in the extracted folder containing `install.command` and `SHA256SUMS`.
+2. Run the following commands in order. Stop if either fails.
 
-- 先测普通窗口。无浮窗时检查目标标题、菜单是否暂停、两项权限和本地豆包。尚未复测全屏。菜单支持暂停、调整同步等待、登录启动和退出。
-- 若出现上一句，先检查共享剪贴板，再把同步等待从默认 1.2 秒调至 2 或 3 秒。工具无远端回执，不会重复发送。避免用手动粘贴补救。
-- 工具无法判断远端光标的具体位置。避免在密码框、终端、自动提交页面及多人同时操作时使用。同步会替换系统剪贴板，取消后文字也可能留在剪贴板上。
-- VoiceBridge 本身不联网、不录音、不存听写内容。豆包和 ToDesk 按各自配置工作。窗口标题及偏好保存在本机，当前运行状态写到 `~/Library/Caches/local.voicebridge.todesk.state`。请勿分享系统剪贴板历史。
-- 卸载时先关闭菜单中的登录启动并退出，移除安装的应用，在系统设置撤销该应用权限。不要修改 ToDesk 或豆包的授权。
+   ```sh
+   /bin/zsh ./install.command --check
+   /bin/zsh ./install.command install
+   ```
 
-## 版本与源码
+   The installer checks the package and copies the app to `~/Applications/VoiceBridge.app`. It does not overwrite an existing installation or launch the app. No administrator privileges or developer tools are needed for this step.
 
-1.3.1 从已在原机通过两种语音实测的 1.3 派生，新增可设置的窗口标题，去掉固定的个人设备名。两个架构都以 macOS 14 为编译目标。新版本在实际接收设备上仍需验收，详见 AI-Prompt.txt。
+3. In Finder, press **Shift-Command-G**, enter `~/Applications/VoiceBridge.app`, and open it. The app is ad hoc signed and has not been notarized by Apple. Checksums help detect changed files but do not identify the publisher. Open the app only if you trust the source and your device policy allows it.
+4. Under **System Settings → Privacy & Security**, grant VoiceBridge access in both **Accessibility** and **Input Monitoring**. If needed, use the plus button and Shift-Command-G to select the installed app. Quit and reopen VoiceBridge if prompted. Doubao handles microphone access.
+5. Look for the waveform icon in the menu bar. VoiceBridge tries to register as a login item on first launch. You can turn this off in the menu.
 
-Source 目录附 Swift 源码和测试。仅维护者需要 Xcode 命令行工具。运行 `/bin/zsh Source/build.sh` 会在临时目录执行测试、编译、签名并打印生成路径，不安装。自行构建后的签名可能需要重新授权。
+## Choose a remote window
+
+The VoiceBridge interface is in Chinese. Open the waveform menu. The first three rows show status, the last action, and the target. The next command opens the window selector. Choose the exact title of your remote desktop window or type it manually, then use the default Save button. Avoid the ToDesk dashboard, chat, settings, and file transfer windows.
+
+Only one window title can be configured. If the title changes, select it again. Avoid concurrent sessions with the same title. VoiceBridge waits for a target before enabling its keyboard listeners.
+
+Below the window selector, the menu offers pause or resume, launch at login, clipboard delay (the submenu with times in seconds), permissions, and quit.
+
+## Test with a blank remote document
+
+Start in windowed mode. Click a blank text document on the remote machine and wait a second. Do not press Return or paste manually.
+
+1. Hold Left Option, wait for the floating panel, say a short phrase, then release.
+2. Once that phrase appears, tap Right Option, say a different phrase, then tap Right Option again.
+3. Verify that both phrases appear in order, once each, without a new line.
+4. Try a third phrase and press Esc during the countdown. Repeat while switching away from the remote window. Neither pending paste should go through.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| No floating panel | Check the target title, pause state, both permissions, and the local Doubao shortcuts. Try windowed mode. |
+| The previous phrase appears | Check ToDesk clipboard sharing. Increase the delay from 1.2 seconds to 2 or 3 seconds, then try a fresh phrase. |
+| The panel closes but nothing appears | Check the remote cursor and the last action in the menu. Clicks, a window change, or a clipboard change may cancel a paste. VoiceBridge has no delivery receipt and does not retry. |
+| A shortcut conflicts with another app | Pause VoiceBridge in the waveform menu while using other Option shortcuts. |
+| Verification reports Finder information | Extract the original ZIP again in a local temporary directory outside cloud storage. Do not bypass an integrity failure. |
+
+## Privacy and removal
+
+VoiceBridge uses the clipboard, so the dictated text replaces its previous contents and may remain in clipboard history. Avoid sensitive fields, terminals, and forms that submit automatically. The app does not determine which remote control has focus.
+
+VoiceBridge stores the target title and preferences locally. The current status file at `~/Library/Caches/local.voicebridge.todesk.state` contains status flags and the last result, without the transcript. VoiceBridge does not record audio or make network requests. Doubao and ToDesk process data according to their own settings.
+
+To uninstall, turn off launch at login, quit VoiceBridge, remove the installed app, and revoke only its Accessibility and Input Monitoring permissions. Leave Doubao and ToDesk unchanged.
