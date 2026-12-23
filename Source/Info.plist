@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>VoiceBridge</string>
+<key>CFBundleDisplayName</key><string>VoiceBridge</string>
+<key>CFBundleIdentifier</key><string>local.voicebridge.todesk</string>
+<key>CFBundleExecutable</key><string>VoiceBridge</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleShortVersionString</key><string>1.3.1</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSInputMonitoringUsageDescription</key><string>只在指定的 ToDesk 远控窗口判断左右 Option 和取消操作。</string>
+<key>NSAccessibilityUsageDescription</key><string>核对 ToDesk 窗口并执行一次粘贴。</string>
+</dict></plist>
